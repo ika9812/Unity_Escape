@@ -272,8 +272,8 @@ MonoBehaviour:
   PlayerInput: {fileID: 1737911778}
   CameraSettings: {fileID: 11400000, guid: 6e13e45d65ae955478dbe79bbe6b9930, type: 2}
   LookTarget: {fileID: 1737911776}
-  OffSet: {x: 0, y: 0, z: 0}
-  Distance: 2
+  OffSet: {x: 0, y: 0.5, z: 0}
+  Distance: 3
   CollisionMask:
     serializedVersion: 2
     m_Bits: 0

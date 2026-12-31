@@ -25,18 +25,18 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Scroll",
-                    "type": "Value",
-                    "id": "b810c622-2b95-4e03-a75f-db0467114381",
-                    "expectedControlType": "Vector2",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
-                },
-                {
                     "name": "Jump",
                     "type": "Button",
                     "id": "519c23ce-060a-4748-8215-823aad4a4aa2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "868436d1-a397-4b6e-aa93-3f56a27339b9",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -134,17 +134,6 @@
                 },
                 {
                     "name": "",
-                    "id": "53853413-064d-429b-bbd1-d6938e0f4d5a",
-                    "path": "",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Scroll",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "cbdb8b8f-89af-41e1-be7e-80ba2c0c1704",
                     "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
@@ -162,6 +151,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fe88107c-ae50-4673-ba3d-7b4612717341",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

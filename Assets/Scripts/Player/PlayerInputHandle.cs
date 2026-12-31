@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 /// <summary>
@@ -11,6 +12,7 @@ public class PlayerInputHandle
 
     public bool IsJump { get; private set; }
 
+    public event Action OnInteract;
     public PlayerInputHandle(PlayerInput playerInput)
     {
         PlayerInput = playerInput;
@@ -22,6 +24,7 @@ public class PlayerInputHandle
         PlayerInput.actions["Move"].canceled += OnMove;
         PlayerInput.actions["Jump"].performed += OnJump;
         PlayerInput.actions["Jump"].canceled += OnCanselJump;
+        PlayerInput.actions["Interact"].performed += OnInteractPerformed;
 
     }
 
@@ -31,6 +34,7 @@ public class PlayerInputHandle
         PlayerInput.actions["Move"].canceled -= OnMove;
         PlayerInput.actions["Jump"].performed -= OnJump;
         PlayerInput.actions["Jump"].canceled -= OnCanselJump;
+        PlayerInput.actions["Interact"].performed -= OnInteractPerformed;
 
     }
 
@@ -54,5 +58,10 @@ public class PlayerInputHandle
         {
             IsJump = false;
         }
+    }
+
+    public void OnInteractPerformed(InputAction.CallbackContext context)
+    {
+        OnInteract?.Invoke();
     }
 }

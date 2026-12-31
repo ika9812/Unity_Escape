@@ -1,28 +1,29 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-/// <summary>
-/// カメラの入力
-/// </summary>
+
 public class CameraInputHandle
 {
-    PlayerInput PlayerInput;
+    private readonly InputAction LookAction;
 
     public Vector2 CameraInput { get; private set; }
-    public Vector2 ZoomInput { get; private set; }
 
     public CameraInputHandle(PlayerInput playerInput)
     {
-        PlayerInput = playerInput;
+        LookAction = playerInput.actions.FindAction("Look", true);
     }
+
     public void CameraInputEnable()
     {
-        PlayerInput.actions["Look"].performed += OnLook;
-        PlayerInput.actions["Look"].canceled += OnLook;
+        LookAction.performed += OnLook;
+        LookAction.canceled += OnLook;
     }
+
     public void CameraInputDisable()
     {
-        PlayerInput.actions["Look"].performed -= OnLook;
-        PlayerInput.actions["Look"].canceled -= OnLook;
+        LookAction.performed -= OnLook;
+        LookAction.canceled -= OnLook;
+
+        CameraInput = Vector2.zero;
     }
 
     private void OnLook(InputAction.CallbackContext context)

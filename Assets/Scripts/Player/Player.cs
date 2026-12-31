@@ -11,6 +11,7 @@ public class Player : MonoBehaviour
     public PlayerInputHandle Input { get; private set; }
     public PlayerMoveMent Move { get; private set; }
     public PlayerStateMachine StateMachine { get; private set; }
+    public PlayerInteract Interact { get; private set; }
 
 
     [SerializeField] private PlayerStatus Status;
@@ -18,6 +19,7 @@ public class Player : MonoBehaviour
     CharacterController CharacterController;
     public PlayerInput PlayerInput { get; private set;}
 
+    [Header("検出対象レイヤー"),SerializeField] private LayerMask InteractLayer;
 
     public Animator Animator{ get; private set; }
 
@@ -35,18 +37,24 @@ public class Player : MonoBehaviour
         Input = new PlayerInputHandle(PlayerInput);
         Move = new PlayerMoveMent(CharacterController,Status);
         StateMachine = new PlayerStateMachine();
+        Interact = new PlayerInteract(transform, InteractLayer);
     }
 
     private void OnEnable()
     {
         //入力を有効化
         Input.EnableInput();
+        //インタラクト有効化
+        Input.OnInteract += Interact.TryInteract;
     }
 
     private void OnDisable()
     {
         //入力を無効化
         Input.DisableInput();
+        //インタラクト無効化
+        Input.OnInteract -= Interact.TryInteract;
+
     }
 
     private void Start()
@@ -57,7 +65,6 @@ public class Player : MonoBehaviour
 
     private void Update()
     {
-
         //if (!GamaManager.Instance.IsPlaying) return;
         //ステートマシンの更新
         StateMachine.Update();

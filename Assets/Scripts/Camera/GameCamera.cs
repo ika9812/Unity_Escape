@@ -26,12 +26,12 @@ public class GameCamera : MonoBehaviour
 
     void OnEnable()
     {
-        CameraInputHandle.CameraInputEnable();
+        CameraInputHandle?.CameraInputEnable();
     }
 
     void OnDisable()
     {
-        CameraInputHandle.CameraInputDisable();
+        CameraInputHandle?.CameraInputDisable();
     }
 
     void LateUpdate()
